@@ -132,7 +132,7 @@ if(g)$('tamu').textContent=g;
 $('buka').onclick=()=>{$('cover').style.display='none';$('isi').style.display='block';scrollTo(0,0)};
 function t(){let s=Math.max(0,(new Date('2027-01-16T08:00:00+07:00')-Date.now())/1000);$('cd').innerHTML=[[s/86400,'Hari'],[s/3600%24,'Jam'],[s/60%60,'Menit'],[s%60,'Detik']].map(a=>`<div><b>${Math.floor(a[0])}</b>${a[1]}</div>`).join('')}t();setInterval(t,1000);
 /* Tempel link Web app Google Apps Script di antara tanda kutip */
-const URL_UCAPAN="";
+const URL_UCAPAN="https://script.google.com/macros/s/AKfycbzJVAyi_4MPLe4-vO5KQ73Qo6NXNwSWIt5AuFtMv70BwPcWTsCjXYgvKYZXAUHF-fcjgA/exec";
 function tampil(x){const k=document.createElement('div');k.className='ucapan';const n=document.createElement('strong'),t=document.createElement('p');n.textContent=x.nama;t.textContent=x.ucapan;k.append(n,t);return k}
 async function muat(){if(!URL_UCAPAN)return;try{const r=await fetch(URL_UCAPAN);const a=await r.json();$('daftar').replaceChildren(...a.map(tampil))}catch(e){$('status').textContent='Daftar ucapan belum bisa dimuat.'}}
 $('kirim').onclick=async()=>{const x={nama:$('n').value.trim(),ucapan:$('d').value.trim()},s=$('status');if(!x.nama||!x.ucapan){s.textContent='Mohon isi nama dan ucapan.';return}if(!URL_UCAPAN){s.textContent='Fitur ucapan belum diaktifkan.';return}$('kirim').disabled=true;s.textContent='Mengirim…';try{const r=await fetch(URL_UCAPAN,{method:'POST',body:JSON.stringify(x)});if(!(await r.json()).ok)throw 0;$('daftar').prepend(tampil(x));$('d').value='';s.textContent='Terima kasih atas doanya.'}catch(e){s.textContent='Gagal terkirim, silakan coba lagi.'}$('kirim').disabled=false};
